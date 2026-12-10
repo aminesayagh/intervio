@@ -9,8 +9,8 @@ export default defineConfig(({ mode }) => ({
     react(),
     tailwindcss(),
     // Outlines each component as it re-renders, with a toolbar of the slowest renders:
-    // in `make dev` only, never in the build or the tests.
-    mode === 'development' && reactScan(),
+    // on request only (`REACT_SCAN=1 make dev`), never in the build or the tests.
+    mode === 'development' && process.env.REACT_SCAN === '1' && reactScan(),
   ],
   server: {
     // Backend requests, and the Google sign-in round trip, go to Spring Boot in development.

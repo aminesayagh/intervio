@@ -93,10 +93,10 @@ test('the panel picks a date too, even where there was none', async () => {
   await reachValue(aside, 'Due')
   await userEvent.click(due(aside).getByRole('button', { name: /calendar/i }))
   const calendar = await screen.findByRole('dialog')
-  const days = within(calendar)
-    .getAllByRole('button')
-    .filter((b) => /, \d{4}/.test(b.getAttribute('aria-label') ?? ''))
-  await userEvent.click(days[9])
+  // By its label, not its place: the grid starts with the last days of the month before.
+  await userEvent.click(
+    within(calendar).getAllByRole('button', { name: / 10, \d{4}/ })[0],
+  )
   await waitFor(() => expect(source.items()[5].due).toMatch(/^\d{4}-\d{2}-10$/))
 })
 

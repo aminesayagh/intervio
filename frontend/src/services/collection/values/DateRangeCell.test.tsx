@@ -78,11 +78,11 @@ test('the panel sets a range where there was none', async () => {
     planned(aside).getByRole('button', { name: /calendar/i }),
   )
   const calendar = within(await screen.findByRole('dialog'))
-  const days = calendar
-    .getAllByRole('button')
-    .filter((b) => /, \d{4}/.test(b.getAttribute('aria-label') ?? ''))
-  await userEvent.click(days[2])
-  await userEvent.click(days[6])
+  // By their label, not their place: the grid starts with the last days of the month before.
+  const day = (n: number) =>
+    calendar.getAllByRole('button', { name: new RegExp(` ${n}, \\d{4}`) })[0]
+  await userEvent.click(day(3))
+  await userEvent.click(day(7))
   await waitFor(() => expect(source.items()[3].planned?.start).toMatch(/-03$/))
   expect(source.items()[3].planned?.end).toMatch(/-07$/)
 })
